@@ -1,43 +1,50 @@
 ---
 slug: malayalam-news-digest
-title: A language workflow from feed to inbox.
-summary: A local prototype combining news ingestion, language-model processing and
-  delivery.
+title: Malayalam news, translated into a readable digest.
+summary: RSS discovery, article extraction, Gemini translation and Groq summaries, assembled into a bilingual HTML email.
 category: software
-kind: Local application prototype
-period: Earlier portfolio work
-role: Python workflow integration
+kind: Personal AI workflow project
+period: Updated November 2026
+reviewed: "2026-11-30"
+role: News ingestion, language processing & email delivery
 tools:
 - Python
-- OpenAI API
+- Gemini
+- Groq
+- RSS
 - SQLite
 - Gmail API
-order: 100
-image: assets/images/digest.svg
-image_alt: A language workflow from feed to inbox. — explanatory diagram
-image_caption: Explanatory schematic created for this portfolio; not a photograph,
-  application screenshot or measured output.
+order: 30
+image: assets/images/malayalam-digest-example.jpg
+image_alt: Entertainment section of the news digest with a Malayalam headline, English heading, detailed English summary and Mathrubhumi source link.
+image_caption: Actual HTML digest preview from 30 November 2026. The English heading sits above the Malayalam headline; the original publisher is linked beneath the summary.
 featured: false
 draft: false
+repository: https://github.com/aravindsudheer01-arch/malayalam-news-agent
 sources:
-- label: Source basis
-  note: Earlier supplied local code archive and CV project descriptions. No public
-    repository is linked.
+- label: Code, setup and provider configuration
+  url: https://github.com/aravindsudheer01-arch/malayalam-news-agent
+- label: RSS sources and article extraction rules
+  url: https://github.com/aravindsudheer01-arch/malayalam-news-agent/blob/main/RSS_SOURCES.md
 ---
 
 ## The problem
-Following Malayalam news in English involves collecting articles, translating or summarising them, and packaging the results into a readable digest. This prototype connects those steps in a single Python workflow.
+I wanted to follow Malayalam news through an English digest that retained the original headlines and source links. Short RSS descriptions alone did not provide enough detail, so the workflow now follows the selected links and extracts article text where available.
 
 ## My contribution
-I developed modules for RSS ingestion, Malayalam-to-English translation and summarisation, SQLite article storage, HTML digest generation and Gmail API integration.
+I connected RSS ingestion, article extraction, Malayalam-to-English translation, summarisation, HTML rendering and Gmail delivery in a Python application. Translation uses Gemini and summarisation uses Groq, with independent provider settings. I designed a black-and-white digest with clear topic banners, English headings and Malayalam subheadings.
 
 ## Technical approach
-The workflow ingests article metadata and uses stored identifiers to avoid repeated records. A language model produces English text, which is assembled into an HTML digest. Gmail integration uses local OAuth configuration rather than embedded credentials.
+Python gathers recent stories from Mathrubhumi, News18 Malayalam and Oneindia Malayalam across Top stories, Kerala, Politics, Entertainment, and Business & Economy. It filters and deduplicates candidates, then fetches only the selected article pages. If extraction fails, the digest labels the RSS fallback instead of presenting it as a full-article summary.
+
+Long Malayalam articles are translated in bounded chunks, then the English text is summarised. Prompts ask the models to preserve allegations, quotes and attribution. Python builds the email and tracks sent article IDs in SQLite. This is a fixed AI workflow: the models translate and summarise; they do not choose tools or decide when to send mail.
 
 ## Results & evidence
-The earlier local implementation contains the ingestion, storage, processing and delivery components. This case study is based on the supplied project code and CV material. It is **not currently presented as a public, reproducible repository or a deployed daily service**.
+A live preview on 30 November 2026 produced ten stories, two per topic. All ten used extracted article bodies. The screenshot shows the Entertainment section, including the original Malayalam headline and publisher link; it is an HTML preview, not a screenshot of a private inbox.
+
+Gmail accepted a subsequent test digest. The included stories were marked sent only after successful delivery. Offline tests cover ingestion, extraction, fallback behaviour, provider responses and delivery-state ordering. Dry runs do not send email or alter delivery history.
 
 ## Limitations
-Delivery-state ordering, source configuration and date-field consistency require cleanup before the workflow can be described as dependable. Translation and summarisation quality have not been systematically measured.
+Source websites, feeds and model quotas can change. Translation quality has not been systematically benchmarked; names, idioms, quotations and political attribution still need human review. Model prompts reduce errors but do not guarantee accuracy.
 
-No private news output, subscriber address, OAuth token or API key is published. The workflow diagram is illustrative and is not an actual delivered email.
+A crash after Gmail accepts an email but before SQLite saves the sent flags can produce a later duplicate. This remains a local portfolio workflow, with no recurring production schedule. API keys, OAuth files, email addresses, raw article caches and delivery records are excluded from the published project.
