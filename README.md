@@ -46,7 +46,7 @@ Do not upload confidential employer/client materials, API secrets, unconsented f
 ## Site and content files
 
 - `content/profile.json`: professional background, contact links and credentials
-- `content/projects/*.md`: ten case studies and their media metadata
+- `content/projects/*.md`: project case studies and their media metadata
 - `templates/`: page layouts, navigation and reusable project cards
 - `assets/`: styles, scripts and illustrations
 - `tests/` and `scripts/check_site.py`: build and link verification
