@@ -41,6 +41,14 @@ I kept the originals in a private S3 bucket in Sydney. A phone uploaded directly
 
 The camera saved each shot on the phone before starting its upload. A guest could take the next picture while the queue retried on mobile data. Each shot kept the same upload ID across retries. The server recorded the photo and deducted one shot in a single database transaction, so a retry could finish a pending upload without counting it twice.
 
+## Admin dashboard
+
+I built a password-protected dashboard so organisers could track uploads during the event. They could see how many photos had arrived in the past hour, search by guest name and choose which photos to show in the shared album. After the event, they could select winners and download either the winning shots or the full collection.
+
+[![Wedding Roll admin dashboard with upload totals, guest rolls, photo moderation filters and ZIP downloads.](../../assets/images/wedding-roll-admin.webp)](../../assets/images/wedding-roll-admin.webp)
+
+This snapshot shows **227 uploads**, **96 published photos** and **68 guest rolls**. Each roll represents one browser session. [View the dashboard at full size](../../assets/images/wedding-roll-admin.webp).
+
 ## Limitations under sustained uploads
 
 In a separate stress test, 400 simulated guests each submitted 25 photos to an album that already had 10,000 entries. All 10,000 new photos appeared once. The last arrived after 100 minutes and 15 seconds. CPU averaged 99.5% during the first 71 minutes, and backlogged uploads needed retries. The simulator shared the host and required two handoffs, so the timings include test overhead.
